@@ -43,8 +43,8 @@ const CARDS = {
   shovel: { n: '삽 타격',    t: 'atk',  c: 0, dmg: 2, d: '내가 선 칸과 같은 칸 즉발, 피해 2' },
   dig:    { n: '땅 파기',    t: 'sp',   c: 0, d: '이동을 마친 칸을 파서 무작위 유물을 얻는다. 한 번 판 칸은 다시 못 판다' },
   // 날씨주술사
-  storm:  { n: '뇌우',       t: 'sp',   c: 2, tg: 'col',  wx: 1, d: '고른 세로줄에 낙뢰, 피해 1. 3턴 동안 매 턴 옆줄로 옮겨 가며 친다' },
-  snow:   { n: '눈보라',     t: 'sp',   c: 2, tg: 'row',  wx: 1, d: '고른 가로줄에 눈보라, 피해 1. 3턴 동안 매 턴 아랫줄로 옮겨 가며 친다' },
+  storm:  { n: '뇌우',       t: 'sp',   c: 1, tg: 'col',  wx: 1, d: '고른 세로줄에 낙뢰, 피해 1. 3턴 동안 매 턴 옆줄로 옮겨 가며 친다' },
+  snow:   { n: '눈보라',     t: 'sp',   c: 1, tg: 'row',  wx: 1, d: '고른 가로줄에 눈보라, 피해 1. 3턴 동안 매 턴 아랫줄로 옮겨 가며 친다' },
   heatw:  { n: '폭염',       t: 'sp',   c: 2, wx: 1, d: '3턴 동안, 제자리에 머문 상대는 피해 1' },
   tornado: { n: '회오리',    t: 'atk',  c: 3, tg: 'cell', dmg: 1, d: '고른 칸과 그 상하좌우 즉발, 피해 1' },
   reverse: { n: '역풍',      t: 'sp',   c: 1, d: '날씨가 옮겨 가는 방향을 뒤집고 지속 +1턴. 이번 턴부터 반대쪽 줄을 친다' },
@@ -61,7 +61,7 @@ const CARDS = {
   topple: { n: '무너지는 조각', t: 'atk', c: 3, tg: 'sq', dmg: 2, d: '2×2 영역 즉발, 피해 2' },
   restore: { n: '복원',      t: 'sp',   c: 2, d: '이번 턴 제자리에 머물렀다면 체력 +1' },
   // 천문학자
-  star:   { n: '별 띄우기',  t: 'atk',  c: 0, tg: 'two',  dmg: 1, d: '고른 2칸에 별이 떨어져 즉발 피해 1. 그 자리에 별이 남는다(최대 3)' },
+  star:   { n: '별 띄우기',  t: 'atk',  c: 0, tg: 'two',  dmg: 1, d: '고른 2칸에 별이 떨어져 즉발 피해 1. 그 자리에 별이 남는다(최대 4)' },
   nova:   { n: '초신성',     t: 'atk',  c: 2, tg: 'cell', dmg: 1, d: '별 하나를 터뜨려 그 칸과 상하좌우에 즉발 피해 1. 별이 뜬 칸만 고를 수 있다' },
   comet:  { n: '혜성',       t: 'atk',  c: 2, tg: 'cell', dmg: 3, delay: 1, d: '다음 턴, 고른 칸에 피해 3, 상하좌우에 피해 2. 떨어진 자리에 별이 남는다' },
   blackhole: { n: '블랙홀',  t: 'atk',  c: 5, tg: 'cell', dmg: 0, d: '별이 뜬 칸에 연다. 이동이 끝난 상대를 그 칸으로 끌어당기고, 떠 있는 별의 수만큼 피해. 별은 모두 사라진다' },
@@ -179,8 +179,8 @@ Object.assign(CLS, {
     n: '날씨주술사', max: 5, deck: rpt({ storm: 3, snow: 3, heatw: 2, tornado: 2, reverse: 2 }),
     tag: '날씨로 진영의 한 줄을 매 턴 막는다',
     pas: ['기압', '결투를 시작할 때 뇌우나 눈보라 하나가 3턴 동안 떠 있다. 날씨가 상대를 맞히면 그 날씨의 지속이 1턴 늘어난다(날씨마다 한 번)'],
-    act: ['폭주', '마나 2, 행동 소모. 이번 턴 날씨가 두 배로 친다. 뇌우와 눈보라는 다음 줄까지 함께, 폭염은 피해 2'],
-    ab: { cost: 2, slot: true, label: '마나 2' },
+    act: ['폭주', '마나 1, 행동 소모. 이번 턴 날씨가 두 배로 친다. 뇌우와 눈보라는 다음 줄까지 함께, 폭염은 피해 2'],
+    ab: { cost: 1, slot: true, label: '마나 1' },
   },
   dullahan: {
     n: '듀라한', max: 5, deck: rpt({ sweep: 3, cleave: 3, block: 2, ride: 2, head: 2 }),
@@ -256,7 +256,7 @@ Object.assign(CLS, {
   chicken: {
     n: '닭', max: 5, deck: rpt({ lay: 4, peck: 3, flap: 2, crow: 1, brood: 2 }),
     tag: '알을 쌓을수록 세지고, 깨지면 아프다',
-    pas: ['알부자', '내 진영에 낳은 알이 공격을 키운다. 상대 공격이 알이 놓인 칸을 덮으면 그 알은 깨지고, 알이 깨진 턴에는 피해 1을 받는다'],
+    pas: ['알부자', '내 진영에 낳은 알이 공격을 키운다. 상대 공격이 알이 놓인 칸을 덮으면 그 알은 깨진다(닭은 다치지 않는다)'],
     act: ['닭싸움', '마나 0, 쪼기나 홰치기와 함께 사용. 이번 공격 피해 +1. 빗나가면 제풀에 넘어져 내가 피해 1'],
     ab: { cost: 0, slot: false, label: '빗나가면 피해 1' },
   },
@@ -287,7 +287,7 @@ Object.assign(CARDS, {
   noose:  { n: '올가미',     t: 'sp',  c: 2, tg: 'two', trap: 1, d: '상대 칸 2곳에 한 번에 설치(최대 2, 보임). 그 칸에서 이동을 마치면 다음 턴 기본 이동 불가, 표식이 붙는다' },
   drive:  { n: '몰이',       t: 'atk', c: 2, tg: 'row', dmg: 1, d: '가로 한 줄 즉발, 피해 1. 맞은 상대를 가장 가까운 표식 쪽으로 한 칸 민다' },
   ambush: { n: '잠복',       t: 'sp',  c: 1, d: '이번 턴 받는 피해를 모두 막는다. 다음 턴 공격 피해 +1' },
-  volley: { n: '일제 사격',  t: 'atk', c: 3, dmg: 1, d: '표식 칸 전부와 그 상하좌우 즉발, 피해 1. 표식은 사라진다' },
+  volley: { n: '일제 사격',  t: 'atk', c: 2, dmg: 1, d: '표식 칸 전부와 그 상하좌우 즉발, 피해 1. 표식은 사라진다' },
   // 묘지기
   pickaxe: { n: '곡괭이',    t: 'atk', c: 1, tg: 'cell', dmg: 1, d: '고른 칸 즉발, 피해 1. 금 간 칸이나 무너진 칸이면 피해 2' },
   wisp:   { n: '도깨비불',   t: 'atk', c: 2, tg: 'cell', dmg: 1, delay: 1, d: '고른 칸과 무너진 칸 전부. 다음 턴 폭발, 피해 1' },
@@ -421,7 +421,7 @@ Object.assign(CLS, {
   painter: {
     n: '화가', max: 5, deck: rpt({ brush: 4, splash: 3, roller: 2, sketch: 2, magnum: 1 }),
     tag: '빗나가도 칠은 남는다',
-    pas: ['완성', '내 카드가 닿은 상대 칸에 물감이 남는다(빗나가도). 가로·세로·대각 한 줄이 다 칠해지면 그 줄이 바로 터져 피해 1, 그 줄의 물감은 지워진다'],
+    pas: ['완성', '결투를 시작할 때 상대 진영 가운데 칸이 칠해져 있다. 내 카드가 닿은 상대 칸에 물감이 남는다(빗나가도). 가로·세로·대각 한 줄이 다 칠해지면 그 줄이 바로 터져 피해 1, 그 줄의 물감은 지워진다'],
     act: ['물들이기', '마나 1, 공격 카드와 함께 사용. 그 공격이 상대를 맞히면 상대가 2턴 동안 물든다. 물든 상대가 스스로 지나가거나 멈춘 칸은 칠해진다. 쓰고 나면 2턴 동안 다시 쓸 수 없다'],
     ab: { cost: 1, slot: false, label: '마나 1' },
   },
@@ -704,7 +704,7 @@ function skOf(k) {
   return skc(c, id);
 }
 const HP_MAX = 5, HAND = 4, COLLAPSE_FROM = 15, KI_MAX = 3, TRAP_MAX = 3;
-const hpBase = cls => HP_MAX - (cls === 'dullahan' ? 1 : 0) + (cls === 'vampire' ? 1 : 0);
+const hpBase = cls => HP_MAX - (cls === 'dullahan' ? 1 : 0) + (cls === 'vampire' ? 2 : 0) + (cls === 'grave' ? 1 : 0);
 const hpMaxOf = p => p.hpMax || HP_MAX, manaMaxOf = p => CLS[p.cls].max + (p.mx || 0);
 const R = i => Math.floor(i / 3), C = i => i % 3;
 const opp = k => (k === 'a' ? 'b' : 'a');
@@ -728,6 +728,7 @@ function newGame(picks, opt) {
       mines: [], turrets: [], brambles: [], rooted: 0, calm: 0, cd: 0, clone: null, dug: [], silenced: 0, weather: null, undead: false, rage: 0, pillars: [], stars: [], air: 0, seen: null, pot: 0, temper: {}, beat: 0, eggs: [], dive: false, tags: [], nooses: [], amb: 0, digs: 0, stash: null, prev: null, hurtLast: false, rwCd: 0, trail: [4], combo: 0, spd: 0, dir: null, fuel: 0, mowed: [4], cups: [], trays: [], winkCd: 0, drunk: 0, ess: 0, tmCd: 0, tmap: [], acid: null, paint: [], dyed: 0, dyeBy: null, dyeCd: 0, hawk: null };
     /* 미리 깔고 시작: 천문학자는 상대 진영 무작위 칸에 별 하나, 주술사는 3턴짜리 뇌우나 눈보라 하나 */
     if (cls === 'astronomer') P[k].stars = [pick(ALL)];
+    if (cls === 'painter') P[k].paint = [4];   /* 화가: 상대 진영 가운데 칸을 칠하고 시작 */
     if (cls === 'shaman') P[k].weather = { t: pick(['storm', 'snow']), i: pick([0, 1, 2]), dir: 1, left: 3, ext: false };
   }
   const arena = opt.arena || pick(['castle', 'snow', 'forest', 'desert']), spot = () => pick(ALL.filter(i => i !== 4));
@@ -1210,7 +1211,7 @@ function resolve(s, plans) {
     fx[e.t].push(...e.cells);
     SRC = e.n || '예고 공격'; const hit = strike(e.t, e.cells, e.d);
     if (hit) X[e.t].exHit = true; else X[e.t].exMiss = true;
-    if (e.id === 'comet') { const q = s.P[opp(e.t)]; const c0 = e.c0; q.stars = q.stars.filter(c => c !== c0); q.stars.push(c0); if (q.stars.length > 3) q.stars.shift(); }
+    if (e.id === 'comet') { const q = s.P[opp(e.t)]; const c0 = e.c0; q.stars = q.stars.filter(c => c !== c0); q.stars.push(c0); if (q.stars.length > 4) q.stars.shift(); }
     ev.push([opp(e.t), e.n + (e.id === 'spore' ? ' 피어남. ' : e.id === 'loading' ? ' 완료. ' : ' 폭발. ') + (hit ? '명중' : '빗나감')]);
     rp.ex.push({ t: e.t, cells: e.cells, id: e.id, hit, c0: e.c0 });
   }
@@ -1320,7 +1321,7 @@ function resolve(s, plans) {
         if (hit && id === 'tray') { x.trayBack = true; rp.P[k].bounce = true; ev.push([k, '쟁반이 되돌아왔다. 마나 +1']); }
         if (!hit && id === 'tray' && cells.length) { const c = cells[0]; p.trays = (p.trays || []).filter(q => q !== c); p.trays.push(c); while (p.trays.length > 2) p.trays.shift(); rp.P[k].trayDrop = c; ev.push([k, '쟁반이 빗나가 그 칸에 떨어졌다']); }
         if (body && (id === 'vine' || id === 'gaze' || id === 'bolt')) { if (id === 'bolt') rp.R[o].shock = true; s.P[o].rooted = s.turn + 1; rp.R[o].rooted = true; }
-        if (id === 'star') for (const c of pl.tg) { p.stars = p.stars.filter(q => q !== c); p.stars.push(c); if (p.stars.length > 3) p.stars.shift(); }
+        if (id === 'star') for (const c of pl.tg) { p.stars = p.stars.filter(q => q !== c); p.stars.push(c); if (p.stars.length > 4) p.stars.shift(); }
         if (id === 'discus') s.pend.push({ t: o, cells, d: 1, at: s.turn + 1, n: '돌아오는 원반', id: 'discus' });
         if (body && id === 'engulf') x.absorb = true;
         if (body && id === 'bite') x.drain = true;
@@ -1442,7 +1443,7 @@ function resolve(s, plans) {
   for (const k of KS) {
     const x = X[k], p = s.P[k]; rp.R[k].raw = x.dmg; rp.R[k].src = x.src || [];
     { const o = opp(k), q = s.P[o]; if (q.pow && X[o].inst) { if (X[o].instHit && x.dmg > 0) { x.dmg += 1; rp.R[k].powHit = true; ev.push([o, '축복받은 일격. 피해 +1']); } q.pow = false; } }
-    if (x.eggs) { x.dmg += 1; rp.R[k].eggs = x.eggs; ev.push([k, '깨진 알에 놀라 피해 1']); }
+    if (x.eggs) { rp.R[k].eggs = x.eggs; ev.push([k, '알이 깨졌다']); }   /* 알이 깨져도 닭은 다치지 않는다(알만 잃는다) */
     if (x.dmg > 0 && x.parry) { x.dmg = 0; refl[opp(k)] = 1; rp.R[k].pOk = true; ev.push([k, '공격을 받아넘겼다']); }
     if (x.dmg > 0 && x.mist) { rp.R[k].gOk = x.dmg; rp.R[k].mist = true; x.dmg = 0; ev.push([k, '안개가 공격을 흘려보냈다']); }
     if (x.dmg > 0 && x.immune) { rp.R[k].gOk = x.dmg; rp.R[k].immune = true; if (x.ambush) rp.R[k].ambush = true; x.dmg = 0; ev.push([k, x.ambush ? '숨어 있어 피해를 받지 않았다' : '수호 부적이 피해를 막았다']); }
@@ -1646,5 +1647,5 @@ if (false) module.exports = { lvOf, yangOf, shapeG, shapeN, hpBase, hpMaxOf, man
 
 /* ===== 효과음: 파일 없이 Web Audio로 합성한 8비트풍 소리 ===== */
 
-export const ENGINE_VER = '2b6f4e96e1';
+export const ENGINE_VER = '6ae1600a5c';
 export { CARDS, CLS, CLASS_IDS, newGame, resolve, botPlan };
