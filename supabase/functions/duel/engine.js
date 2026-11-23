@@ -49,7 +49,7 @@ const CARDS = {
   tornado: { n: '회오리',    t: 'atk',  c: 3, tg: 'cell', dmg: 1, d: '고른 칸과 그 상하좌우 즉발, 피해 1' },
   reverse: { n: '역풍',      t: 'sp',   c: 1, d: '날씨가 옮겨 가는 방향을 뒤집고 지속 +1턴. 이번 턴부터 반대쪽 줄을 친다' },
   // 듀라한
-  sweep:  { n: '대검 휘두르기', t: 'atk', c: 2, dmg: 2, heavy: 1, d: '내가 선 가로줄과 세로줄 전체 즉발, 피해 2. 다음 턴 기본 이동 불가' },
+  sweep:  { n: '대검 휘두르기', t: 'atk', c: 2, dmg: 1, heavy: 1, d: '내가 선 가로줄과 세로줄 전체 즉발, 피해 1. 다음 턴 기본 이동 불가' },
   cleave: { n: '내려찍기',   t: 'atk',  c: 2, dmg: 3, heavy: 1, d: '내가 선 세로줄 전체 즉발, 피해 3. 다음 턴 기본 이동 불가' },
   block:  { n: '검막이',     t: 'sp',   c: 1, d: '이번 턴 받는 피해 -2. 맞았다면 다음 턴 공격 피해 +1' },
   ride:   { n: '질주',       t: 'sp',   c: 1, mv: 1, d: '직선으로 2칸 이동. 경직이나 속박 중에도 쓸 수 있다' },
@@ -81,12 +81,12 @@ const CARDS = {
   // 도박사
   dice:   { n: '주사위',     t: 'atk',  c: 1, tg: 'row',  dmg: 1, d: '가로 한 줄 즉발. 주사위 눈 1~2는 꽝, 3~5는 피해 1, 6은 피해 2' },
   coin:   { n: '동전 던지기', t: 'atk', c: 1, tg: 'cell', dmg: 1, d: '즉발. 앞면은 고른 칸과 상하좌우에 피해 1, 뒷면은 고른 칸에만 피해 2' },
-  roulette: { n: '룰렛',     t: 'atk',  c: 2, dmg: 1, d: '무작위 5칸 즉발, 피해 1' },
+  roulette: { n: '룰렛',     t: 'atk',  c: 2, dmg: 1, d: '무작위 4칸 즉발, 피해 1' },
   allin:  { n: '올인',       t: 'atk',  c: 3, tg: 'cell', dmg: 2, d: '고른 칸과 좌우 칸 즉발. 주사위 눈 1~2는 피해 1, 3~4는 피해 2, 5~6은 피해 3' },
   bluff:  { n: '허세',       t: 'sp',   c: 1, d: '이번 턴 받는 피해 -1. 피해를 받지 않았다면 판돈 +1' },
   // 대장장이
   hammer: { n: '망치질',     t: 'atk',  c: 1, dmg: 1, d: '내가 선 칸과 좌우 칸 즉발, 피해 1' },
-  skewer: { n: '쇠꼬챙이',   t: 'atk',  c: 2, tg: 'col',  dmg: 1, d: '세로 한 줄 즉발, 피해 1' },
+  skewer: { n: '쇠꼬챙이',   t: 'atk',  c: 3, tg: 'col',  dmg: 1, d: '세로 한 줄 즉발, 피해 1' },
   opus:   { n: '걸작',       t: 'atk',  c: 3, tg: 'sq',   dmg: 2, d: '2×2 영역 즉발, 피해 2' },
   anvil:  { n: '모루',       t: 'sp',   c: 1, d: '손패에 있는 공격 카드 종류마다 담금질 +1' },
   // 음유시인
@@ -183,7 +183,7 @@ Object.assign(CLS, {
     ab: { cost: 1, slot: true, label: '마나 1' },
   },
   dullahan: {
-    n: '듀라한', max: 5, deck: rpt({ sweep: 3, cleave: 3, block: 2, ride: 2, head: 2 }),
+    n: '듀라한', max: 5, deck: rpt({ sweep: 2, cleave: 3, block: 2, ride: 3, head: 2 }),
     tag: '느리고 무거운 대검의 한 방',
     pas: ['불사', '체력이 0이 되어도 한 판에 한 번, 체력 1로 버틴다. 대신 최대 체력이 4 (기본 5)'],
     act: ['분쇄', '마나 2, 공격 카드와 함께 사용. 이번 공격은 피해 +1, 방어로 줄일 수 없다'],
@@ -227,7 +227,7 @@ Object.assign(CLS, {
     n: '도박사', max: 5, deck: rpt({ dice: 4, coin: 3, roulette: 2, allin: 1, bluff: 2 }),
     tag: '주사위와 동전에 피해를 건다',
     pas: ['판돈', '내 즉발 공격이 빗나가면 판돈 +1 (최대 1). 다음에 맞히는 공격의 피해에 판돈만큼 더하고 판돈은 0이 된다'],
-    act: ['한 번 더', '마나 1, 공격 카드와 함께 사용. 주사위·동전·룰렛을 두 번 돌려 더 좋은 쪽을 쓴다'],
+    act: ['한 번 더', '마나 1, 공격 카드와 함께 사용. 주사위와 올인은 두 번 굴려 큰 눈을 쓴다. 동전과 룰렛은 한 번 더 돌릴 기회를 얻는다(어느 쪽이 나올지는 운)'],
     ab: { cost: 1, slot: false, label: '마나 1' },
   },
   blacksmith: {
@@ -1275,8 +1275,8 @@ function resolve(s, plans) {
       if (p.cls === 'gambler' || id === 'dice' || id === 'allin' || id === 'coin' || id === 'roulette') {
         const two = pl.ab && p.cls === 'gambler', at = s.P[o].pos, die = () => 1 + Math.floor(Math.random() * 6), g = {};
         if (id === 'dice' || id === 'allin') { const a = die(), b = two ? die() : 0; g.v = Math.max(a, b); g.all = two ? [a, b] : [a]; d = id === 'dice' ? (g.v <= 2 ? 0 : g.v <= 5 ? 1 : 2) : Math.ceil(g.v / 2); if (!d) cells = []; }
-        if (id === 'coin') { const f = () => Math.random() < 0.5; let h = f(); if (two) { const h2 = f(); if (h !== h2) h = at !== pl.tg; } g.coin = h ? 'h' : 't'; cells = h ? around(pl.tg) : [pl.tg]; d = h ? 1 : 2; }
-        if (id === 'roulette') { const spin = () => shuffle(ALL.slice()).slice(0, 5); cells = spin(); if (two && !cells.includes(at)) cells = spin(); }
+        if (id === 'coin') { const f = () => Math.random() < 0.5; let h = f(); if (two) { const h2 = f(); if (h !== h2) h = Math.random() < 0.5;   /* 상대가 간 칸을 보고 고르지 않는다(운) */ } g.coin = h ? 'h' : 't'; cells = h ? around(pl.tg) : [pl.tg]; d = h ? 1 : 2; }
+        if (id === 'roulette') { const spin = () => shuffle(ALL.slice()).slice(0, 4); cells = spin(); if (two && Math.random() < 0.5) cells = spin(); }
         if (two) { g.two = true; ev.push([k, '한 번 더 돌렸다']); }
         if (p.cls === 'gambler' && p.pot && d > 0) { d += p.pot; g.pot = p.pot; }
         rp.P[k].gam = g;
@@ -1647,5 +1647,5 @@ if (false) module.exports = { lvOf, yangOf, shapeG, shapeN, hpBase, hpMaxOf, man
 
 /* ===== 효과음: 파일 없이 Web Audio로 합성한 8비트풍 소리 ===== */
 
-export const ENGINE_VER = '6ae1600a5c';
+export const ENGINE_VER = '27e1c6336b';
 export { CARDS, CLS, CLASS_IDS, newGame, resolve, botPlan };
