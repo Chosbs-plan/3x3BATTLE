@@ -1,1 +1,6 @@
 sprites/preview.png
+
+# 설치형 에이전트 스킬(npx skills add xikhar/pixelcore 로 다시 설치)
+.agents/
+.claude/skills/pixelcore
+skills-lock.json
